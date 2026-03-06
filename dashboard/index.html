@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Flow System Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Order Flow System · Institutional Dashboard</h1>
+    <div class="status">LIVE</div>
+  </header>
+
+  <main class="grid">
+    <section class="card kpis">
+      <h2>Panel principal</h2>
+      <div class="kpi-grid">
+        <div><span>Balance</span><strong id="balance">$250,000</strong></div>
+        <div><span>PnL diario</span><strong id="pnlDay">+$2,450</strong></div>
+        <div><span>PnL semanal</span><strong id="pnlWeek">+$6,980</strong></div>
+        <div><span>PnL mensual</span><strong id="pnlMonth">+$18,220</strong></div>
+        <div><span>Drawdown actual</span><strong id="drawdown">1.1%</strong></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Bots activos</h2>
+      <table>
+        <thead><tr><th>Bot</th><th>Activo</th><th>Trades abiertos</th><th>Riesgo</th><th>Rendimiento</th></tr></thead>
+        <tbody>
+          <tr><td>Macro-SMC-XAU</td><td>XAUUSD</td><td>1</td><td>0.25%</td><td class="pos">+4.8%</td></tr>
+          <tr><td>Flow-BTC-Pro</td><td>BTCUSD</td><td>2</td><td>0.50%</td><td class="pos">+9.2%</td></tr>
+          <tr><td>Indices-Core</td><td>NAS100</td><td>1</td><td>0.50%</td><td class="pos">+3.1%</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card wide">
+      <h2>Panel de trades</h2>
+      <table>
+        <thead><tr><th>Activo</th><th>Tipo</th><th>Entrada</th><th>SL</th><th>TP</th><th>Resultado</th></tr></thead>
+        <tbody>
+          <tr><td>EURUSD</td><td>BUY</td><td>1.08320</td><td>1.08250</td><td>1.08810</td><td class="pos">+1.8R</td></tr>
+          <tr><td>US30</td><td>SELL</td><td>39120</td><td>39235</td><td>38450</td><td class="neg">-1R</td></tr>
+          <tr><td>SP500</td><td>BUY</td><td>5312</td><td>5304</td><td>5360</td><td class="pos">+3R</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Estadísticas</h2>
+      <div class="stats">
+        <div><span>Winrate</span><strong>63%</strong></div>
+        <div><span>Profit Factor</span><strong>1.94</strong></div>
+        <div><span>Equity curve</span><canvas id="equity" width="300" height="120"></canvas></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Panel de control</h2>
+      <div class="controls">
+        <label>Bot
+          <select><option>Order Flow Master</option></select>
+        </label>
+        <label>Modo de riesgo
+          <select>
+            <option>Conservador</option>
+            <option selected>Medio</option>
+            <option>Agresivo</option>
+          </select>
+        </label>
+        <label>Broker
+          <select>
+            <option>MetaTrader 4</option>
+            <option selected>MetaTrader 5</option>
+            <option>cTrader</option>
+          </select>
+        </label>
+        <div class="buttons">
+          <button>Activar</button>
+          <button class="secondary">Desactivar</button>
+          <button>Conectar broker</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

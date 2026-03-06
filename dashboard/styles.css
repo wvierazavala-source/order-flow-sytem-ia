@@ -1,0 +1,91 @@
+:root {
+  --bg: #071429;
+  --card: #0d2240;
+  --edge: #1b3f72;
+  --text: #f4f8ff;
+  --accent: #1e90ff;
+  --positive: #67f7b3;
+  --negative: #ff7f9d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top right, #153560 0%, var(--bg) 35%, #040b17 100%);
+  color: var(--text);
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--edge);
+}
+.status {
+  background: rgba(30, 144, 255, 0.15);
+  color: #9ad8ff;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-weight: 700;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(320px, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+.card {
+  background: linear-gradient(180deg, rgba(14, 34, 62, 0.95) 0%, rgba(7, 20, 41, 0.95) 100%);
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+.wide { grid-column: span 2; }
+h1, h2 { margin: 0 0 12px; }
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+}
+.kpi-grid div, .stats div {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 10px;
+}
+span { display:block; color:#9dc2f0; font-size:12px; }
+strong { font-size: 18px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  padding: 8px;
+  border-bottom: 1px solid rgba(157, 194, 240, 0.2);
+  text-align: left;
+}
+.pos { color: var(--positive); }
+.neg { color: var(--negative); }
+.controls { display: grid; gap: 10px; }
+select, button {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  background: #08172d;
+  color: var(--text);
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+button { background: var(--accent); font-weight: 600; }
+button.secondary { background: #224066; }
+@media (max-width: 920px) {
+  .grid { grid-template-columns: 1fr; }
+  .wide { grid-column: span 1; }
+}
